@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpongeBob SquarePants – The Ultimate Fan Universe!</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #E8D44D;
+    --deep-yellow: #C8A800;
+    --ocean-blue: #3AAFC7;
+    --sky-blue: #7DD8E8;
+    --teal: #5BC8DC;
+    --sand: #D6C9A0;
+    --hot-pink: #F0928A;
+    --patrick-pink: #E8897A;
+    --orange: #E8863A;
+    --green: #8DC44A;
+    --dark: #1B6880;
+    --darker: #0E3D52;
+    --white: #FDFAF0;
+    --red: #D94F3A;
+    --bubble: rgba(180,230,245,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--darker);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FFD700' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='3' fill='white'/%3E%3Ccircle cx='20' cy='13' r='3' fill='white'/%3E%3Ccircle cx='12' cy='13' r='1.5' fill='%23333'/%3E%3Ccircle cx='20' cy='13' r='1.5' fill='%23333'/%3E%3Cpath d='M10 20 Q16 26 22 20' stroke='%23000' stroke-width='2' fill='none'/%3E%3C/svg%3E"), auto;
+  }
+
+  /* ========== BUBBLES BACKGROUND ========== */
+  .bubbles-bg {
+    position: fixed;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(180,230,245,0.55), rgba(90,200,220,0.12));
+    border: 1px solid rgba(180,230,245,0.45);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-110vh) translateX(60px) scale(1.1); opacity: 0; }
+  }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, rgba(14,61,82,0.97), rgba(58,175,199,0.92));
+    backdrop-filter: blur(20px);
+    border-bottom: 3px solid var(--yellow);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 0 60px rgba(255,215,0,0.1);
+  }
+  .nav-logo {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--dark), -1px -1px 0 var(--deep-yellow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: logoBounce 2s ease-in-out infinite;
+  }
+  @keyframes logoBounce {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.95rem;
+    color: var(--white);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover {
+    background: var(--yellow);
+    color: var(--dark);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(255,215,0,0.4);
+  }
+  .nav-links a.active {
+    background: var(--yellow);
+    color: var(--dark);
+  }
+
+  /* ========== PAGES ========== */
+  .page { display: none; min-height: 100vh; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ========== HERO ========== */
+  #home {
+    background: linear-gradient(180deg, #0E3D52 0%, #1B6880 25%, #3AAFC7 60%, #6CCFE0 80%, #A8E6F0 95%, #C8EEF5 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Ocean floor */
+  .ocean-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    background: linear-gradient(180deg, transparent, #C8B87A 40%, #B8A860);
+    border-radius: 80% 80% 0 0;
+  }
+  .seaweed {
+    position: absolute;
+    bottom: 120px;
+    width: 30px;
+    animation: sway 3s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 100px;
+    padding-bottom: 200px;
+  }
+  .hero-title-wrap {
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title-spongebob {
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    color: #E8D44D;
+    -webkit-text-stroke: 4px #2a2a00;
+    text-stroke: 4px #2a2a00;
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 #2a2a00, -2px -2px 0 #5a5a00, 0 0 40px rgba(232,212,77,0.4);
+    animation: titleWave 0.8s ease-out both;
+    display: block;
+  }
+  .hero-title-squarepants {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    letter-spacing: 6px;
+    color: #ffffff;
+    background: #2B5BA8;
+    display: inline-block;
+    padding: 6px 32px 8px;
+    border-radius: 8px;
+    border: 3px solid #1a3d7a;
+    box-shadow: 4px 4px 0 #0d1f3c, 0 0 20px rgba(43,91,168,0.4);
+    margin-top: -0.3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.8s 0.2s ease-out both;
+  }
+  @keyframes titleWave {
+    0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.1) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .hero-subtitle {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    color: var(--sky-blue);
+    margin: 1rem 0 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: fadeInUp 1s 0.3s ease-out both;
+  }
+  @keyframes fadeInUp {
+    0% { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Main characters row */
+  .hero-chars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    animation: fadeInUp 1s 0.5s ease-out both;
+  }
+  .hero-char {
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-char:hover { transform: translateY(-20px) rotate(-5deg) scale(1.05); }
+  .hero-char img {
+    width: 150px;
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+    transition: filter 0.3s;
+  }
+  .hero-char:hover img { filter: drop-shadow(0 20px 40px rgba(255,215,0,0.4)); }
+  .hero-char .char-name {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    text-shadow: 2px 2px 0 var(--dark);
+    margin-top: 0.5rem;
+  }
+  .char-bounce { animation: charBounce 2s ease-in-out infinite; }
+  .char-bounce-2 { animation: charBounce 2.3s 0.2s ease-in-out infinite; }
+  .char-bounce-3 { animation: charBounce 1.8s 0.4s ease-in-out infinite; }
+  .char-bounce-4 { animation: charBounce 2.1s 0.1s ease-in-out infinite; }
+  .char-bounce-5 { animation: charBounce 2.5s 0.3s ease-in-out infinite; }
+  @keyframes charBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Lilita One', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--yellow), var(--deep-yellow));
+    padding: 15px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(255,165,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin: 1rem 0.5rem;
+    border: 3px solid var(--dark);
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255,165,0,0.7);
+    background: linear-gradient(135deg, #ffe033, var(--yellow));
+  }
+  .cta-btn.outline {
+    background: transparent;
+    color: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .cta-btn.outline:hover { background: rgba(255,215,0,0.1); }
+
+  /* ========== SECTION SHARED ========== */
+  .section-header {
+    text-align: center;
+    padding: 80px 2rem 40px;
+  }
+  .section-title {
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: 3px;
+    color: #E8D44D;
+    -webkit-text-stroke: 2px #2a2a00;
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 #2a2a00;
+    display: inline-block;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    border-radius: 2px;
+  }
+  .section-sub {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.2rem;
+    color: var(--sky-blue);
+    margin-top: 0.8rem;
+  }
+
+  /* ========== CHARACTERS PAGE ========== */
+  #characters {
+    background: linear-gradient(180deg, #0E3D52, #1B6880, #2A8FA8);
+    padding-bottom: 100px;
+  }
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .char-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(0,180,216,0.1));
+    border: 2px solid rgba(255,215,0,0.2);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    cursor: pointer;
+  }
+  .char-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: var(--yellow);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,215,0,0.15);
+  }
+  .char-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,215,0,0.05));
+    pointer-events: none;
+  }
+  .char-img-wrap {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, rgba(0,180,216,0.2) 0%, transparent 70%);
+    padding: 1.5rem;
+  }
+  .char-img-wrap img {
+    max-height: 240px;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+  }
+  .char-card:hover .char-img-wrap img { transform: scale(1.1) rotate(-3deg); }
+  .char-info {
+    padding: 1.5rem;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.3));
+  }
+  .char-info h3 {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+  }
+  .char-info .char-role {
+    font-family: 'Boogaloo', cursive;
+    color: var(--teal);
+    font-size: 1rem;
+    margin: 0.3rem 0;
+  }
+  .char-info p {
+    font-size: 0.9rem;
+    color: rgba(255,253,240,0.8);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+  .char-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.8rem;
+    font-family: 'Boogaloo', cursive;
+    letter-spacing: 1px;
+  }
+
+  /* ========== EPISODES PAGE ========== */
+  #episodes {
+    background: linear-gradient(180deg, #2A8FA8, #1B6880, #0E3D52);
+    padding-bottom: 100px;
+  }
+  .episodes-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0 2rem 2rem;
+  }
+  .ep-tab {
+    font-family: 'Boogaloo', cursive;
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,215,0,0.3);
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+  }
+  .ep-tab.active, .ep-tab:hover {
+    background: var(--yellow);
+    color: var(--dark);
+    border-color: var(--yellow);
+    transform: scale(1.05);
+  }
+  .ep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .ep-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(0,119,182,0.1));
+    border: 2px solid rgba(0,180,216,0.2);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .ep-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(0,180,216,0.1);
+  }
+  .ep-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(255,215,0,0.08), transparent);
+    border-radius: 50%;
+  }
+  .ep-number {
+    font-family: 'Lilita One', cursive;
+    font-size: 2.5rem;
+    color: rgba(255,215,0,0.2);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    letter-spacing: 2px;
+  }
+  .ep-season {
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.85rem;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .ep-title {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--yellow);
+    margin-bottom: 0.5rem;
+  }
+  .ep-desc {
+    font-size: 0.9rem;
+    color: rgba(255,253,240,0.75);
+    line-height: 1.6;
+  }
+  .ep-stars {
+    margin-top: 1rem;
+    color: var(--yellow);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  /* ========== GALLERY PAGE ========== */
+  #gallery {
+    background: linear-gradient(180deg, #0E3D52, #163F52, #1B6880);
+    padding-bottom: 100px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: rgba(255,255,255,0.05);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-item:hover {
+    border-color: var(--yellow);
+    transform: scale(1.04) rotate(-1deg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(255,215,0,0.2);
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, rgba(0,0,0,0.8));
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    text-shadow: 2px 2px 0 var(--dark);
+  }
+
+  /* ========== FACTS PAGE ========== */
+  #facts {
+    background: linear-gradient(180deg, #1B6880, #0E3D52, #082838);
+    padding-bottom: 100px;
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    padding: 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .fact-card {
+    background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(0,180,216,0.08));
+    border: 2px solid rgba(255,215,0,0.15);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .fact-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .fact-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: iconSpin 4s ease-in-out infinite;
+  }
+  @keyframes iconSpin {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(10deg); }
+  }
+  .fact-card h3 {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    margin-bottom: 0.8rem;
+  }
+  .fact-card p {
+    color: rgba(255,253,240,0.85);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+  .fact-highlight {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.1));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 8px;
+    padding: 2px 10px;
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  /* ========== QUIZ PAGE ========== */
+  #quiz {
+    background: linear-gradient(180deg, #082838, #0E3D52, #1B6880);
+    padding-bottom: 100px;
+    min-height: 100vh;
+  }
+  .quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+  .quiz-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(0,119,182,0.12));
+    border: 2px solid rgba(255,215,0,0.2);
+    border-radius: 28px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    text-align: center;
+  }
+  .quiz-progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .q-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s;
+  }
+  .q-dot.done { background: var(--green); }
+  .q-dot.current { background: var(--yellow); transform: scale(1.3); }
+  .quiz-question {
+    font-family: 'Lilita One', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .quiz-context {
+    font-family: 'Boogaloo', cursive;
+    color: var(--sky-blue);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-opt {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    padding: 14px 24px;
+    border-radius: 16px;
+    border: 2px solid rgba(255,215,0,0.3);
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--yellow);
+    background: rgba(255,215,0,0.1);
+    transform: translateX(8px);
+  }
+  .quiz-opt.correct {
+    border-color: var(--green);
+    background: rgba(46,204,113,0.2);
+    color: #2ECC71;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--red);
+    background: rgba(231,76,60,0.2);
+    color: #E74C3C;
+  }
+  .quiz-score {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: var(--sky-blue);
+  }
+  .quiz-result {
+    text-align: center;
+    padding: 2rem;
+  }
+  .result-emoji { font-size: 5rem; margin-bottom: 1rem; display: block; }
+  .result-score {
+    font-family: 'Lilita One', cursive;
+    font-size: 4rem;
+    letter-spacing: 4px;
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--dark);
+  }
+  .result-msg {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.4rem;
+    color: var(--sky-blue);
+    margin: 1rem 0 2rem;
+  }
+
+  /* ========== SCROLLBAR ========== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #082838; }
+  ::-webkit-scrollbar-thumb { background: #3AAFC7; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #7DD8E8; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,10,30,0.95));
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  footer .footer-logo {
+    font-family: 'Lilita One', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--dark);
+    margin-bottom: 1rem;
+  }
+  footer p {
+    color: rgba(255,253,240,0.5);
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.9rem;
+  }
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+  footer .footer-links a {
+    color: var(--sky-blue);
+    text-decoration: none;
+    font-family: 'Boogaloo', cursive;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  footer .footer-links a:hover { color: var(--yellow); }
+
+
+
+  /* ========== SPECIAL EFFECTS ========== */
+  .water-ripple {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    border: 2px solid rgba(144,224,239,0.6);
+    animation: rippleOut 0.8s ease-out forwards;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes rippleOut {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 100px; height: 100px; opacity: 0; }
+  }
+
+  /* Stars */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* Image Error Fallback */
+  .char-img-wrap img.error,
+  .hero-char img.error {
+    filter: grayscale(1) opacity(0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .chars-grid, .ep-grid, .gallery-grid, .facts-grid { padding: 1rem; }
+    .hero-chars { gap: 1rem; }
+    .hero-char img { width: 100px; height: 130px; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<!-- BUBBLES BG -->
+<div class="bubbles-bg" id="bubblesContainer"></div>
+
+<!-- STARS -->
+<div class="stars" id="starsContainer"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">SB Universe</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('characters')" data-page="characters">Characters</a></li>
+    <li><a href="#" onclick="showPage('episodes')" data-page="episodes">Episodes</a></li>
+    <li><a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a href="#" onclick="showPage('facts')" data-page="facts">Fun Facts</a></li>
+    <li><a href="#" onclick="showPage('quiz')" data-page="quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<section class="page active" id="home">
+  <div class="ocean-floor"></div>
+
+  <!-- Seaweed -->
+  <div class="seaweed" style="left:5%"></div>
+  <div class="seaweed" style="left:15%; animation-delay:0.5s"></div>
+  <div class="seaweed" style="left:80%; animation-delay:1s"></div>
+  <div class="seaweed" style="left:92%; animation-delay:1.5s"></div>
+
+  <div class="hero-content">
+    <div class="hero-title-wrap">
+      <div class="hero-title-spongebob">SpongeBob</div>
+      <div class="hero-title-squarepants">SQUAREPANTS</div>
+    </div>
+    <div class="hero-subtitle">The Ultimate Fan Experience — Deep in Bikini Bottom</div>
+
+    <!-- MAIN CHARACTERS WITH REAL PICS -->
+    <div class="hero-chars">
+      <div class="hero-char char-bounce">
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/3b/SpongeBob_SquarePants_character.svg"
+             alt="SpongeBob"
+             onerror="this.src='https://placehold.co/150x200/FFD700/003366?text=SpongeBob'; this.classList.add('error')">
+        <div class="char-name">SpongeBob</div>
+      </div>
+      <div class="hero-char char-bounce-2">
+        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Patrick_Star.svg"
+             alt="Patrick"
+             onerror="this.src='https://placehold.co/150x200/FF69B4/003366?text=Patrick'; this.classList.add('error')">
+        <div class="char-name">Patrick</div>
+      </div>
+      <div class="hero-char char-bounce-3">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Squidward_Tentacles.svg/800px-Squidward_Tentacles.svg.png"
+             alt="Squidward"
+             onerror="this.src='https://placehold.co/150x200/00B4D8/003366?text=Squidward'; this.classList.add('error')">
+        <div class="char-name">Squidward</div>
+      </div>
+      <div class="hero-char char-bounce-4">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Sandy_Cheeks.svg/800px-Sandy_Cheeks.svg.png"
+             alt="Sandy"
+             onerror="this.src='https://placehold.co/150x200/8B4513/003366?text=Sandy'; this.classList.add('error')">
+        <div class="char-name">Sandy</div>
+      </div>
+      <div class="hero-char char-bounce-5">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Mr._Krabs.svg/800px-Mr._Krabs.svg.png"
+             alt="Mr. Krabs"
+             onerror="this.src='https://placehold.co/150x200/E74C3C/003366?text=Mr.Krabs'; this.classList.add('error')">
+        <div class="char-name">Mr. Krabs</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <button class="cta-btn" onclick="showPage('characters')">Meet the Characters</button>
+      <button class="cta-btn outline" onclick="showPage('quiz')">Take the Quiz!</button>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:3rem;padding:0 2rem">
+      <div style="text-align:center">
+        <div style="font-family:'Bangers',cursive;font-size:3rem;color:var(--yellow);letter-spacing:2px;text-shadow:3px 3px 0 #000">13+</div>
+        <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue)">Seasons</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Bangers',cursive;font-size:3rem;color:var(--yellow);letter-spacing:2px;text-shadow:3px 3px 0 #000">380+</div>
+        <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue)">Episodes</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Bangers',cursive;font-size:3rem;color:var(--yellow);letter-spacing:2px;text-shadow:3px 3px 0 #000">1999</div>
+        <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue)">Premiered</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Bangers',cursive;font-size:3rem;color:var(--yellow);letter-spacing:2px;text-shadow:3px 3px 0 #000">$16B</div>
+        <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue)">Franchise Value</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('characters')">Characters</a>
+      <a onclick="showPage('episodes')">Episodes</a>
+      <a onclick="showPage('gallery')">Gallery</a>
+      <a onclick="showPage('facts')">Fun Facts</a>
+      <a onclick="showPage('quiz')">Quiz</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere — Not affiliated with Nickelodeon</p>
+  </footer>
+</section>
+
+<!-- ==================== CHARACTERS PAGE ==================== -->
+<section class="page" id="characters">
+  <div class="section-header">
+    <div class="section-title">THE CHARACTERS</div>
+    <div class="section-sub">The legendary residents of Bikini Bottom</div>
+  </div>
+  <div class="chars-grid">
+
+    <!-- SpongeBob -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/3b/SpongeBob_SquarePants_character.svg"
+             alt="SpongeBob"
+             onerror="this.src='https://placehold.co/250x280/FFD700/003366?text=SpongeBob+%F0%9F%A7%BD'">
+      </div>
+      <div class="char-info">
+        <h3>SpongeBob SquarePants</h3>
+        <div class="char-role">Fry Cook at The Krusty Krab</div>
+        <p>An enthusiastic and cheerful sea sponge who loves his job, jellyfish, and his best friend Patrick. He's eternally optimistic and never gives up — even when Squidward really, really wants him to.</p>
+        <div><span class="char-badge" style="background:rgba(255,215,0,0.2);color:var(--yellow);border:1px solid var(--yellow)">Main Protagonist</span></div>
+      </div>
+    </div>
+
+    <!-- Patrick -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(255,105,180,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Patrick_Star.svg"
+             alt="Patrick Star"
+             onerror="this.src='https://placehold.co/250x280/FF69B4/003366?text=Patrick+%E2%AD%90'">
+      </div>
+      <div class="char-info">
+        <h3>Patrick Star</h3>
+        <div class="char-role">SpongeBob's Best Friend (Unemployed)</div>
+        <p>A lovably dimwitted pink starfish who lives under a rock literally. He gives the worst advice imaginable, yet somehow it always seems to work out. His best ideas come when he's not thinking.</p>
+        <div><span class="char-badge" style="background:rgba(255,105,180,0.2);color:#FF69B4;border:1px solid #FF69B4">Best Friend</span></div>
+      </div>
+    </div>
+
+    <!-- Squidward -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(0,180,216,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Squidward_Tentacles.svg/800px-Squidward_Tentacles.svg.png"
+             alt="Squidward"
+             onerror="this.src='https://placehold.co/250x280/00B4D8/003366?text=Squidward+%F0%9F%A6%91'">
+      </div>
+      <div class="char-info">
+        <h3>Squidward Tentacles</h3>
+        <div class="char-role">Cashier at The Krusty Krab</div>
+        <p>A pretentious octopus (despite the name) who believes he is a misunderstood artistic genius. His clarinet playing makes SpongeBob cry — but only tears of joy. The neighbors aren't as moved.</p>
+        <div><span class="char-badge" style="background:rgba(0,180,216,0.2);color:var(--teal);border:1px solid var(--teal)">Grumpy Neighbor</span></div>
+      </div>
+    </div>
+
+    <!-- Sandy -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(139,69,19,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Sandy_Cheeks.svg/800px-Sandy_Cheeks.svg.png"
+             alt="Sandy Cheeks"
+             onerror="this.src='https://placehold.co/250x280/8B4513/003366?text=Sandy+%F0%9F%A4%A0'">
+      </div>
+      <div class="char-info">
+        <h3>Sandy Cheeks</h3>
+        <div class="char-role">Scientist & Karate Expert</div>
+        <p>A Texan squirrel who lives in an air dome under the sea because science. She's smarter than everyone in Bikini Bottom, can beat SpongeBob in karate, and she genuinely loves Texas.</p>
+        <div><span class="char-badge" style="background:rgba(139,69,19,0.2);color:#A0522D;border:1px solid #A0522D">Genius Scientist</span></div>
+      </div>
+    </div>
+
+    <!-- Mr. Krabs -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(231,76,60,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Mr._Krabs.svg/800px-Mr._Krabs.svg.png"
+             alt="Mr. Krabs"
+             onerror="this.src='https://placehold.co/250x280/E74C3C/003366?text=Mr.Krabs+%F0%9F%A6%80'">
+      </div>
+      <div class="char-info">
+        <h3>Mr. Eugene Krabs</h3>
+        <div class="char-role">Owner of The Krusty Krab</div>
+        <p>An obsessively money-loving crustacean who would literally trade SpongeBob for 62 cents. He loves money so much he named his daughter after a pearl. His arch-nemesis is Plankton — and discounts.</p>
+        <div><span class="char-badge" style="background:rgba(231,76,60,0.2);color:#E74C3C;border:1px solid #E74C3C">The Boss</span></div>
+      </div>
+    </div>
+
+    <!-- Plankton -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(46,204,113,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/38/Plankton.svg/800px-Plankton.svg.png"
+             alt="Plankton"
+             onerror="this.src='https://placehold.co/250x280/2ECC71/003366?text=Plankton+%F0%9F%9F%A2'">
+      </div>
+      <div class="char-info">
+        <h3>Sheldon J. Plankton</h3>
+        <div class="char-role">Evil Genius & Restaurant Owner</div>
+        <p>A microscopic, one-eyed villain who has dedicated his entire existence to stealing the Krabby Patty secret formula. His success rate: 0%. His determination: infinite. Married to a computer named Karen.</p>
+        <div><span class="char-badge" style="background:rgba(46,204,113,0.2);color:var(--green);border:1px solid var(--green)">Villain</span></div>
+      </div>
+    </div>
+
+    <!-- Gary -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(155,89,182,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/ef/Gary_the_Snail.svg/800px-Gary_the_Snail.svg.png"
+             alt="Gary"
+             onerror="this.src='https://placehold.co/250x280/9B59B6/003366?text=Gary+%F0%9F%90%8C'">
+      </div>
+      <div class="char-info">
+        <h3>Gary the Snail</h3>
+        <div class="char-role">SpongeBob's Beloved Pet</div>
+        <p>SpongeBob's intelligent pet snail who communicates solely through "meow." Despite saying only one word, Gary is clearly the wisest being in the entire household — and possibly all of Bikini Bottom.</p>
+        <div><span class="char-badge" style="background:rgba(155,89,182,0.2);color:#9B59B6;border:1px solid #9B59B6">Loyal Pet</span></div>
+      </div>
+    </div>
+
+    <!-- Mrs. Puff -->
+    <div class="char-card">
+      <div class="char-img-wrap" style="background:radial-gradient(ellipse, rgba(255,165,0,0.15),transparent)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7d/Mrs._Puff.svg/800px-Mrs._Puff.svg.png"
+             alt="Mrs Puff"
+             onerror="this.src='https://placehold.co/250x280/FFA500/003366?text=Mrs.+Puff+%F0%9F%A1%A1'">
+      </div>
+      <div class="char-info">
+        <h3>Mrs. Poppy Puff</h3>
+        <div class="char-role">Boating School Teacher</div>
+        <p>A perpetually suffering pufferfish who has been SpongeBob's boating school teacher for years. She has failed him countless times, been sent to jail multiple times, and yet somehow still shows up every day. A true hero.</p>
+        <div><span class="char-badge" style="background:rgba(255,165,0,0.2);color:#FFA500;border:1px solid #FFA500">Patient Teacher</span></div>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('characters')">Characters</a>
+      <a onclick="showPage('episodes')">Episodes</a>
+      <a onclick="showPage('gallery')">Gallery</a>
+      <a onclick="showPage('facts')">Fun Facts</a>
+      <a onclick="showPage('quiz')">Quiz</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere</p>
+  </footer>
+</section>
+
+<!-- ==================== EPISODES PAGE ==================== -->
+<section class="page" id="episodes">
+  <div class="section-header">
+    <div class="section-title">ICONIC EPISODES</div>
+    <div class="section-sub">The greatest episodes from Bikini Bottom</div>
+  </div>
+  <div class="episodes-tabs">
+    <button class="ep-tab active" onclick="filterEp(this,'all')">All Time Best</button>
+    <button class="ep-tab" onclick="filterEp(this,'s1')">Season 1</button>
+    <button class="ep-tab" onclick="filterEp(this,'s2')">Season 2</button>
+    <button class="ep-tab" onclick="filterEp(this,'s3')">Season 3</button>
+    <button class="ep-tab" onclick="filterEp(this,'movie')">Movies</button>
+  </div>
+  <div class="ep-grid" id="epGrid">
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('characters')">Characters</a>
+      <a onclick="showPage('episodes')">Episodes</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere</p>
+  </footer>
+</section>
+
+<!-- ==================== GALLERY PAGE ==================== -->
+<section class="page" id="gallery">
+  <div class="section-header">
+    <div class="section-title">FAN GALLERY</div>
+    <div class="section-sub">A visual celebration of Bikini Bottom</div>
+  </div>
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/3b/SpongeBob_SquarePants_character.svg"
+           alt="SpongeBob"
+           style="object-fit:contain;padding:1rem;background:linear-gradient(135deg,#001a3d,#003366)"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🧽</div>'">
+      <div class="gallery-overlay"><span>SpongeBob</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/640px-Camponotus_flavomarginatus_ant.jpg"
+           alt="Bikini Bottom"
+           style="filter:hue-rotate(180deg) saturate(1.5)"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem;background:linear-gradient(135deg,#003366,#0077B6)\'>🌊</div>'">
+      <div class="gallery-overlay"><span>🌊 Bikini Bottom</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#FF69B4,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Patrick_Star.svg"
+           alt="Patrick"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>⭐</div>'">
+      <div class="gallery-overlay"><span>Patrick Star</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#003366,#00B4D8)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Squidward_Tentacles.svg/800px-Squidward_Tentacles.svg.png"
+           alt="Squidward"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🎷</div>'">
+      <div class="gallery-overlay"><span>Squidward</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#8B4513,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Sandy_Cheeks.svg/800px-Sandy_Cheeks.svg.png"
+           alt="Sandy"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🤠</div>'">
+      <div class="gallery-overlay"><span>Sandy Cheeks</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#E74C3C,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Mr._Krabs.svg/800px-Mr._Krabs.svg.png"
+           alt="Mr Krabs"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>💰</div>'">
+      <div class="gallery-overlay"><span>Mr. Krabs</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#2ECC71,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/38/Plankton.svg/800px-Plankton.svg.png"
+           alt="Plankton"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>😈</div>'">
+      <div class="gallery-overlay"><span>Plankton</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#9B59B6,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/ef/Gary_the_Snail.svg/800px-Gary_the_Snail.svg.png"
+           alt="Gary"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🐌</div>'">
+      <div class="gallery-overlay"><span>Gary</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#FFA500,#003366)">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7d/Mrs._Puff.svg/800px-Mrs._Puff.svg.png"
+           alt="Mrs Puff"
+           style="object-fit:contain;padding:1rem"
+           onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🡡</div>'">
+      <div class="gallery-overlay"><span>Mrs. Puff</span></div>
+    </div>
+
+    <!-- Show card -->
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0E3D52,#1B6880);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;aspect-ratio:4/3">
+      <div style="font-size:4rem;margin-bottom:1rem">🧽</div>
+      <div style="font-family:'Bangers',cursive;font-size:2rem;letter-spacing:2px;color:var(--yellow);text-shadow:2px 2px 0 #000">SpongeBob<br>SquarePants</div>
+      <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue);margin-top:0.5rem">Nickelodeon • 1999–Present</div>
+      <div class="gallery-overlay"><span>The Show</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1B6880,#0E3D52);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">🍔</div>
+      <div style="font-family:'Bangers',cursive;font-size:2.2rem;letter-spacing:2px;color:var(--yellow);text-shadow:2px 2px 0 #000">Krabby Patty</div>
+      <div style="font-family:'Fredoka One',cursive;color:var(--sky-blue);font-size:0.9rem;margin-top:0.5rem">The most legendary burger<br>in Bikini Bottom history</div>
+      <div class="gallery-overlay"><span>Krabby Patty</span></div>
+    </div>
+
+    <div class="gallery-item" style="background:linear-gradient(135deg,#E8D44D,#C8A800);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">🏠</div>
+      <div style="font-family:'Bangers',cursive;font-size:2rem;letter-spacing:2px;color:#0E3D52">Conch Street</div>
+      <div style="font-family:'Fredoka One',cursive;color:#1B6880;font-size:0.9rem;margin-top:0.5rem">Where the neighbors<br>never get along</div>
+      <div class="gallery-overlay"><span>Conch Street</span></div>
+    </div>
+
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('gallery')">Gallery</a>
+      <a onclick="showPage('quiz')">Quiz</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere</p>
+  </footer>
+</section>
+
+<!-- ==================== FACTS PAGE ==================== -->
+<section class="page" id="facts">
+  <div class="section-header">
+    <div class="section-title">FUN FACTS</div>
+    <div class="section-sub">Things you might not know about Bikini Bottom</div>
+  </div>
+  <div class="facts-grid">
+    <div class="fact-card">
+      <span class="fact-icon">🧽</span>
+      <h3>SpongeBob's Real Name</h3>
+      <p>SpongeBob's original name was going to be <span class="fact-highlight">SpongeBoy</span> — but it was already trademarked! Creator Stephen Hillenburg changed it to SpongeBob to keep the "sponge" theme alive.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🎨</span>
+      <h3>Created by a Marine Biologist</h3>
+      <p>Stephen Hillenburg had a <span class="fact-highlight">marine biology degree</span> and taught ocean science before becoming an animator. That's why Bikini Bottom's sea life is surprisingly accurate!</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🐙</span>
+      <h3>Squidward is Actually an Octopus</h3>
+      <p>Despite being named "Squidward Tentacles," he has <span class="fact-highlight">six tentacles</span> (not eight or ten), making him anatomically an octopus. Hillenburg confirmed this but kept the name because "Octopus" didn't flow as well.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🚢</span>
+      <h3>Bikini Bottom is Real... Sort Of</h3>
+      <p>Bikini Bottom is set beneath <span class="fact-highlight">Bikini Atoll</span> in the Marshall Islands — the site of U.S. nuclear tests in the 1940s–50s. This dark origin explains why the sea creatures can talk!</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🍔</span>
+      <h3>The Secret Formula Mystery</h3>
+      <p>The <span class="fact-highlight">Krabby Patty secret formula</span> has never been revealed on screen. In one episode, it was implied to contain "sea salt, King Neptune's Poseidon Powder," but the full recipe remains a mystery — even to the writers.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🎵</span>
+      <h3>The Campfire Song Song</h3>
+      <p>SpongeBob sang a campfire song that itself contained the words <span class="fact-highlight">"Campfire Song Song"</span> — a self-referential masterpiece. The episode aired in Season 3 and broke all logic beautifully.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">📺</span>
+      <h3>25+ Years on Air</h3>
+      <p>SpongeBob SquarePants premiered on <span class="fact-highlight">May 1, 1999</span> and is still going. It's one of the longest-running American animated series ever — outlasting many shows that started after it!</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">💰</span>
+      <h3>$16 Billion Franchise</h3>
+      <p>SpongeBob is worth over <span class="fact-highlight">$16 billion</span> in franchise revenue, making it one of the most lucrative animated properties in history — more profitable than most Hollywood franchises.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🌐</span>
+      <h3>The Internet's Favorite</h3>
+      <p>SpongeBob memes have become a <span class="fact-highlight">universal internet language</span>. From "Mocking SpongeBob" to "ight imma head out" — the show has generated more viral memes than almost any other media property in history.</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('facts')">Fun Facts</a>
+      <a onclick="showPage('quiz')">Quiz</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere</p>
+  </footer>
+</section>
+
+<!-- ==================== QUIZ PAGE ==================== -->
+<section class="page" id="quiz">
+  <div class="section-header">
+    <div class="section-title">TRIVIA QUIZ!</div>
+    <div class="section-sub">How well do you know Bikini Bottom?</div>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+  <footer>
+    <div class="footer-logo">SpongeBob Universe</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('quiz')">Quiz</a>
+      <a onclick="showPage('characters')">Characters</a>
+    </div>
+    <p>Made with love for SpongeBob fans everywhere</p>
+  </footer>
+</section>
+
+<script>
+
+
+// ========== BUBBLES ==========
+const bubblesContainer = document.getElementById('bubblesContainer');
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 40 + 10;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*8}s;
+  `;
+  bubblesContainer.appendChild(b);
+}
+
+// ========== STARS ==========
+const starsContainer = document.getElementById('starsContainer');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%; left:${Math.random()*100}%;
+    animation-delay:${Math.random()*4}s;
+    animation-duration:${Math.random()*3+2}s;
+  `;
+  starsContainer.appendChild(s);
+}
+
+// ========== WATER RIPPLE ON CLICK ==========
+document.addEventListener('click', (e) => {
+  const r = document.createElement('div');
+  r.className = 'water-ripple';
+  r.style.left = e.clientX + 'px';
+  r.style.top = e.clientY + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+});
+
+// ========== NAVIGATION ==========
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Update nav links
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.dataset.page === pageId) a.classList.add('active');
+  });
+  // Init quiz if needed
+  if (pageId === 'quiz') initQuiz();
+  // Init episodes if needed
+  if (pageId === 'episodes') renderEpisodes('all');
+  return false;
+}
+
+// Prevent href navigation
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', (e) => e.preventDefault());
+});
+
+// ========== EPISODES DATA ==========
+const episodes = [
+  { season:'s1', num:'S01E01', title:'Help Wanted', desc:"SpongeBob applies for a job at the Krusty Krab. The legend begins.", stars:5 },
+  { season:'s1', num:'S01E04', title:'Naughty Nautical Neighbors', desc:"SpongeBob and Patrick have their first big fight — all because of Squidward's bubble signals.", stars:4 },
+  { season:'s1', num:'S01E10', title:'Pizza Delivery', desc:"SpongeBob and Squidward must deliver the first-ever Krabby Patty pizza. A classic.", stars:5 },
+  { season:'s1', num:'S01E17', title:'Rock-a-Bye Bivalve', desc:"SpongeBob and Patrick adopt a baby scallop. Family values tested.", stars:4 },
+  { season:'s2', num:'S02E02', title:'Band Geeks', desc:"Squidward forms a band for the Bubble Bowl. Possibly the greatest episode ever made.", stars:5 },
+  { season:'s2', num:'S02E07', title:'Dying for Pie', desc:"Squidward accidentally feeds SpongeBob an exploding pie. He tries to spend SpongeBob's last day perfectly.", stars:5 },
+  { season:'s2', num:'S02E15', title:"Shanghaied", desc:"SpongeBob and Patrick board the Flying Dutchman's ship and become his crew — unwillingly.", stars:4 },
+  { season:'s2', num:'S02E18', title:'Rock Bottom', desc:"SpongeBob gets stranded in the deepest, darkest part of the ocean where everyone speaks oddly.", stars:5 },
+  { season:'s3', num:'S03E01', title:"The Algae's Always Greener", desc:"Plankton uses a reality-switching device to become Mr. Krabs. It's worse than expected.", stars:4 },
+  { season:'s3', num:'S03E06', title:'Club SpongeBob', desc:"SpongeBob, Patrick, and Squidward get launched into the forest. The Magic Conch Shell decides their fate.", stars:5 },
+  { season:'s3', num:'S03E12', title:'The Camping Episode', desc:"SpongeBob and Patrick go camping in the backyard. Squidward insists it's not dangerous. Sea-bears disagree.", stars:5 },
+  { season:'s3', num:'S03E17', title:'Chocolate With Nuts', desc:"SpongeBob and Patrick try to sell chocolate door-to-door. 'CHOCOLAAAAATE!'", stars:5 },
+  { season:'movie', num:'MOVIE', title:'The SpongeBob Movie (2004)', desc:"SpongeBob and Patrick travel to Shell City to retrieve King Neptune's crown and save Mr. Krabs. Epic.", stars:5 },
+  { season:'movie', num:'MOVIE 2', title:'Sponge Out of Water (2015)', desc:"SpongeBob must team up with Plankton to stop a time-traveling pirate from erasing the Krabby Patty formula.", stars:4 },
+  { season:'movie', num:'MOVIE 3', title:'The SpongeBob Movie: Sponge on the Run (2020)', desc:"SpongeBob goes on a rescue mission to save Gary from the Poseidon.", stars:4 },
+];
+
+function renderEpisodes(filter) {
+  const grid = document.getElementById('epGrid');
+  const filtered = filter === 'all' ? episodes : episodes.filter(e => e.season === filter);
+  grid.innerHTML = filtered.map((ep, i) => `
+    <div class="ep-card" style="animation: fadeInUp 0.4s ${i*0.06}s ease-out both">
+      <div class="ep-number">#${i+1}</div>
+      <div class="ep-season">${ep.num}</div>
+      <div class="ep-title">${ep.title}</div>
+      <p class="ep-desc">${ep.desc}</p>
+      <div class="ep-stars">${'⭐'.repeat(ep.stars)}</div>
+    </div>
+  `).join('');
+}
+
+function filterEp(btn, filter) {
+  document.querySelectorAll('.ep-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderEpisodes(filter);
+}
+
+// ========== QUIZ DATA ==========
+const quizQuestions = [
+  { q: "What is SpongeBob's full name?", ctx:"Think carefully about this one...", opts:["SpongeBob SquarePants","SpongeBob BobSquare","SpongeyMcPants","SpongeBob JellyFish"], ans:0 },
+  { q: "Where does SpongeBob work?", ctx:"His dream job!", opts:["The Chum Bucket","Pizza Castle","The Krusty Krab","Goo Lagoon Diner"], ans:2 },
+  { q: "What is Patrick's job?", ctx:"He's very dedicated to it.", opts:["Ice cream vendor","Fry cook","None","Lifeguard"], ans:2 },
+  { q: "What instrument does Squidward play?", ctx:"Badly but enthusiastically.", opts:["Drums","Clarinet","Flute","Trombone"], ans:1 },
+  { q: "Where is Sandy Cheeks originally from?", ctx:"She's very proud of her home state!", opts:["Florida","California","Texas","Oklahoma"], ans:2 },
+  { q: "What is Plankton's first name?", ctx:"His full name might surprise you.", opts:["Steve","Sheldon","Sherman","Stuart"], ans:1 },
+  { q: "What does Gary the snail say?", ctx:"His whole vocabulary right here.", opts:["Woof","Moo","Meow","Ribbit"], ans:2 },
+  { q: "Which episode is considered the best ever?", ctx:"Fans universally agree on this one!", opts:["Pizza Delivery","Band Geeks","Rock Bottom","Chocolate With Nuts"], ans:1 },
+  { q: "When did SpongeBob SquarePants premiere?", ctx:"A historic date for animation!", opts:["1996","1999","2001","2003"], ans:1 },
+  { q: "What is the name of Plankton's computer wife?", ctx:"She's smarter than Plankton.", opts:["Karen","Sharon","Darlene","Vera"], ans:0 },
+];
+
+let qIndex = 0, score = 0, answered = false;
+
+function initQuiz() {
+  qIndex = 0; score = 0; answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const card = document.getElementById('quizCard');
+  if (qIndex >= quizQuestions.length) {
+    showResult();
+    return;
+  }
+  const q = quizQuestions[qIndex];
+  const dots = quizQuestions.map((_, i) => `<div class="q-dot ${i < qIndex ? 'done' : i === qIndex ? 'current' : ''}"></div>`).join('');
+  card.innerHTML = `
+    <div class="quiz-progress">${dots}</div>
+    <div class="quiz-score">Question ${qIndex+1}/${quizQuestions.length} • Score: ${score}</div>
+    <br>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-context">${q.ctx}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="answerQuiz(${i})" id="opt${i}">${o}</button>`).join('')}
+    </div>
+  `;
+  answered = false;
+}
+
+function answerQuiz(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[qIndex];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.disabled = true);
+  if (chosen === q.ans) {
+    score++;
+    document.getElementById(`opt${chosen}`).classList.add('correct');
+  } else {
+    document.getElementById(`opt${chosen}`).classList.add('wrong');
+    document.getElementById(`opt${q.ans}`).classList.add('correct');
+  }
+  setTimeout(() => { qIndex++; renderQuestion(); }, 1400);
+}
+
+function showResult() {
+  const card = document.getElementById('quizCard');
+  const pct = Math.round((score / quizQuestions.length) * 100);
+  let emoji, msg;
+  if (pct >= 90) { emoji = ''; msg = "PERFECT! You ARE SpongeBob!"; }
+  else if (pct >= 70) { emoji = '⭐'; msg = "Excellent! Sandy Cheeks would be proud!"; }
+  else if (pct >= 50) { emoji = '🧽'; msg = "Not bad! SpongeBob would give you a hug!"; }
+  else { emoji = '😅'; msg = "Patrick sends his condolences. Maybe re-watch the show?"; }
+
+  card.innerHTML = `
+    <div class="quiz-result">
+      <span class="result-emoji">${emoji}</span>
+      <div class="result-score">${score}/${quizQuestions.length}</div>
+      <div style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:2px;color:var(--teal);margin:0.5rem 0">${pct}%</div>
+      <div class="result-msg">${msg}</div>
+      <button class="cta-btn" onclick="initQuiz()">Try Again!</button>
+      <button class="cta-btn outline" onclick="showPage('characters')">Meet Characters</button>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
